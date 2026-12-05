@@ -9,6 +9,7 @@ from constants import *
 from sim import RobotEnv, make_episodes
 from belief import DiscreteModel
 from agents.dp import BeliefDP
+from agents.pomcp import POMCPAgent
 from baselines import RandomAgent, FixedInspection, ExhaustiveTesting, CheapestFirstRepair
 
 
@@ -41,6 +42,8 @@ def make_agents(kappa, seed):
         "Exhaustive testing": ExhaustiveTesting(),
         "Cheapest-first repair": CheapestFirstRepair(),
         "Belief DP (delta=0.01)": BeliefDP(DiscreteModel(kappa=kappa), delta=0.01),
+        "POMCP random (200)": POMCPAgent(kappa, seed, simulations=200, rollout="random"),
+        "POMCP heuristic (200)": POMCPAgent(kappa, seed, simulations=200, rollout="heuristic"),
     }
 
 
