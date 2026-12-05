@@ -1,7 +1,9 @@
 """Runs every agent on the SAME test episodes and reports the proposal's metrics.
 
-Usage:  python evaluate.py                  # kappa = 1, 3 seeds
-        python evaluate.py --kappas 0.5 1 2 4 --seeds 5
+Usage: python evaluate.py                                # kappa = 1, 3 seeds
+       python evaluate.py --kappas 0.5 1 2 4 --seeds 5
+DRQN agents are included automatically for every (kappa, seed) that has a trained
+model in models/ (train them with: python -m agents.drqn --all).
 """
 import argparse, json, time
 import numpy as np
@@ -10,6 +12,11 @@ from sim import RobotEnv, make_episodes
 from belief import DiscreteModel
 from agents.dp import BeliefDP
 from baselines import RandomAgent, FixedInspection, ExhaustiveTesting, CheapestFirstRepair
+
+try:                                   # DRQN needs PyTorch; skip it cleanly if missing
+    from agents.drqn import load_drqn
+except ImportError:
+    load_drqn = None
 
 
 def run(agent, episodes, kappa, seed):
@@ -29,19 +36,30 @@ def run(agent, episodes, kappa, seed):
     return {k: float(np.mean([r[k] for r in rows])) for k in rows[0]}
 
 
+# 95% CI with Student's t: with only 3-5 seeds, 1.96 makes the interval too narrow
+T_CRIT = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262}
+
 def ci95(xs):
     xs = np.asarray(xs)
-    return xs.mean(), (1.96 * xs.std(ddof=1) / np.sqrt(len(xs)) if len(xs) > 1 else 0.0)
+    if len(xs) < 2:
+        return xs.mean(), 0.0
+    return xs.mean(), T_CRIT.get(len(xs) - 1, 1.96) * xs.std(ddof=1) / np.sqrt(len(xs))
 
 
 def make_agents(kappa, seed):
-    return {
+    agents = {
         "Random": RandomAgent(np.random.default_rng(seed)),
         "Fixed inspection": FixedInspection(),
         "Exhaustive testing": ExhaustiveTesting(),
         "Cheapest-first repair": CheapestFirstRepair(),
         "Belief DP (delta=0.01)": BeliefDP(DiscreteModel(kappa=kappa), delta=0.01),
     }
+    if load_drqn is not None:
+        for beta, name in ((0.0, "DRQN"), (0.5, "DRQN + aux head")):
+            agent = load_drqn(kappa, seed, beta)
+            if agent is not None:
+                agents[name] = agent
+    return agents
 
 
 if __name__ == "__main__":
