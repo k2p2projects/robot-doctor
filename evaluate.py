@@ -42,7 +42,7 @@ def make_agents(kappa, seed):
         "Exhaustive testing": ExhaustiveTesting(),
         "Cheapest-first repair": CheapestFirstRepair(),
         "Belief DP (delta=0.01)": BeliefDP(DiscreteModel(kappa=kappa), delta=0.01),
-        "POMCP random (200)": POMCPAgent(kappa, seed, simulations=200, rollout="random"),
+        "POMCP random (200)": POMCPAgent(kappa, seed, simulations=200, rollout="random", exploration=30.0 if kappa == 1.0 else 10.0),
         "POMCP heuristic (200)": POMCPAgent(kappa, seed, simulations=200, rollout="heuristic"),
     }
 
