@@ -1,0 +1,92 @@
+{
+  "settings": {
+    "split": "test",
+    "budgets": [
+      200
+    ],
+    "explorations": [
+      30.0
+    ],
+    "rollouts": [
+      "random"
+    ],
+    "kappas": [
+      1.0
+    ],
+    "seeds": 5,
+    "n_episodes": 2000,
+    "particles": 500,
+    "output": "results/pomcp_test_random_c30.json"
+  },
+  "commit": null,
+  "source_sha256": {
+    "agents/pomcp.py": "f9a037f0ee42eec9e8884617a02bde341f3ee58f17dd163ae412dff8d1688cc8",
+    "extension_pomcp.py": "949c71feba7e41da6ce887a38b10f4883389c3fa5f4560a9c4962e8e09332992",
+    "evaluate.py": "670843716a251737e3938dd13d16cbc78d1dc65f913d8b7eb03d8bcfcf49f49a",
+    "sim.py": "8d7ce37f561e613981ab2b21df7baa951e1f77c00abfcc78f8150be50fe0b7d7",
+    "constants.py": "4a1c6f82b6cb853b16eba235354ff443cda8786af20308ed3563e42c95bf5f2f",
+    "belief.py": "229dbd3eea64c563e7ce288ce250c5e2542882e035126868ebe2dfc25ec1f4ee"
+  },
+  "episode_seed_base": 1000,
+  "environment_seed_base": 0,
+  "heldout_frac": 0.5,
+  "complete": true,
+  "note": "ms measures act only. CI uses shared normal approximation across seed means; null for one seed. Validation is for tuning; test is for frozen settings.",
+  "results": [
+    {
+      "kappa": 1.0,
+      "simulations": 200,
+      "exploration": 30.0,
+      "rollout": "random",
+      "runs": [
+        {
+          "seed": 0,
+          "elapsed_seconds": 5.865547917,
+          "cost": 10.0,
+          "false_return": 0.0,
+          "tech": 1.0,
+          "actions": 1.0,
+          "ms": 2.7966114465000045
+        },
+        {
+          "seed": 1,
+          "elapsed_seconds": 5.803222334,
+          "cost": 10.0,
+          "false_return": 0.0,
+          "tech": 1.0,
+          "actions": 1.0,
+          "ms": 2.766393785999998
+        },
+        {
+          "seed": 2,
+          "elapsed_seconds": 5.79034025,
+          "cost": 10.0,
+          "false_return": 0.0,
+          "tech": 1.0,
+          "actions": 1.0,
+          "ms": 2.761365791000003
+        },
+        {
+          "seed": 3,
+          "elapsed_seconds": 5.7904525410000005,
+          "cost": 10.005,
+          "false_return": 0.0005,
+          "tech": 0.9995,
+          "actions": 1.0,
+          "ms": 2.761928646000033
+        },
+        {
+          "seed": 4,
+          "elapsed_seconds": 5.786691292,
+          "cost": 10.005,
+          "false_return": 0.0005,
+          "tech": 0.9995,
+          "actions": 1.0,
+          "ms": 2.7600907899999623
+        }
+      ],
+      "mean_cost": 10.002,
+      "ci95_normal_halfwidth": 0.0024004999479278898
+    }
+  ]
+}

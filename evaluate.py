@@ -11,6 +11,7 @@ from constants import *
 from sim import RobotEnv, make_episodes
 from belief import DiscreteModel
 from agents.dp import BeliefDP
+from agents.pomcp import POMCPAgent
 from baselines import RandomAgent, FixedInspection, ExhaustiveTesting, CheapestFirstRepair
 
 try:                                   # DRQN needs PyTorch; skip it cleanly if missing
@@ -53,6 +54,8 @@ def make_agents(kappa, seed):
         "Exhaustive testing": ExhaustiveTesting(),
         "Cheapest-first repair": CheapestFirstRepair(),
         "Belief DP (delta=0.01)": BeliefDP(DiscreteModel(kappa=kappa), delta=0.01),
+        "POMCP random (200)": POMCPAgent(kappa, seed, simulations=200, rollout="random", exploration=30.0 if kappa == 1.0 else 10.0),
+        "POMCP heuristic (200)": POMCPAgent(kappa, seed, simulations=200, rollout="heuristic"),
     }
     if load_drqn is not None:
         for beta, name in ((0.0, "DRQN"), (0.5, "DRQN + aux head")):

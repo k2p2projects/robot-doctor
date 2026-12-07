@@ -1,0 +1,260 @@
+{
+  "settings": {
+    "split": "test",
+    "budgets": [
+      200
+    ],
+    "explorations": [
+      10.0
+    ],
+    "rollouts": [
+      "heuristic"
+    ],
+    "kappas": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "seeds": 5,
+    "n_episodes": 2000,
+    "particles": 500,
+    "output": "results/pomcp_test_heuristic.json"
+  },
+  "commit": null,
+  "source_sha256": {
+    "agents/pomcp.py": "f9a037f0ee42eec9e8884617a02bde341f3ee58f17dd163ae412dff8d1688cc8",
+    "extension_pomcp.py": "949c71feba7e41da6ce887a38b10f4883389c3fa5f4560a9c4962e8e09332992",
+    "evaluate.py": "670843716a251737e3938dd13d16cbc78d1dc65f913d8b7eb03d8bcfcf49f49a",
+    "sim.py": "8d7ce37f561e613981ab2b21df7baa951e1f77c00abfcc78f8150be50fe0b7d7",
+    "constants.py": "4a1c6f82b6cb853b16eba235354ff443cda8786af20308ed3563e42c95bf5f2f",
+    "belief.py": "229dbd3eea64c563e7ce288ce250c5e2542882e035126868ebe2dfc25ec1f4ee"
+  },
+  "episode_seed_base": 1000,
+  "environment_seed_base": 0,
+  "heldout_frac": 0.5,
+  "complete": true,
+  "note": "ms measures act only. CI uses shared normal approximation across seed means; null for one seed. Validation is for tuning; test is for frozen settings.",
+  "results": [
+    {
+      "kappa": 0.5,
+      "simulations": 200,
+      "exploration": 10.0,
+      "rollout": "heuristic",
+      "runs": [
+        {
+          "seed": 0,
+          "elapsed_seconds": 529.347623792,
+          "cost": 4.30875,
+          "false_return": 0.0475,
+          "tech": 0.0,
+          "actions": 4.225,
+          "ms": 63.73717029217161
+        },
+        {
+          "seed": 1,
+          "elapsed_seconds": 528.542366458,
+          "cost": 4.47925,
+          "false_return": 0.0565,
+          "tech": 0.0,
+          "actions": 4.232,
+          "ms": 63.538785856717574
+        },
+        {
+          "seed": 2,
+          "elapsed_seconds": 531.3253446660001,
+          "cost": 4.349,
+          "false_return": 0.05,
+          "tech": 0.0,
+          "actions": 4.2465,
+          "ms": 63.62133599314633
+        },
+        {
+          "seed": 3,
+          "elapsed_seconds": 529.3415525000003,
+          "cost": 4.1355,
+          "false_return": 0.0405,
+          "tech": 0.0,
+          "actions": 4.218,
+          "ms": 63.88932196141698
+        },
+        {
+          "seed": 4,
+          "elapsed_seconds": 548.8498410830002,
+          "cost": 4.467125,
+          "false_return": 0.052,
+          "tech": 0.0005,
+          "actions": 4.3065,
+          "ms": 64.87448579355177
+        }
+      ],
+      "mean_cost": 4.347925,
+      "ci95_normal_halfwidth": 0.12249224795471751
+    },
+    {
+      "kappa": 1.0,
+      "simulations": 200,
+      "exploration": 10.0,
+      "rollout": "heuristic",
+      "runs": [
+        {
+          "seed": 0,
+          "elapsed_seconds": 567.6623236669998,
+          "cost": 5.9195,
+          "false_return": 0.063,
+          "tech": 0.001,
+          "actions": 4.198,
+          "ms": 68.82839547188894
+        },
+        {
+          "seed": 1,
+          "elapsed_seconds": 557.5904771669998,
+          "cost": 6.09075,
+          "false_return": 0.069,
+          "tech": 0.001,
+          "actions": 4.203,
+          "ms": 67.5206377037813
+        },
+        {
+          "seed": 2,
+          "elapsed_seconds": 539.5832229580005,
+          "cost": 5.86975,
+          "false_return": 0.0595,
+          "tech": 0.0005,
+          "actions": 4.2035,
+          "ms": 65.36139439770096
+        },
+        {
+          "seed": 3,
+          "elapsed_seconds": 537.0334662080004,
+          "cost": 5.92175,
+          "false_return": 0.0645,
+          "tech": 0.001,
+          "actions": 4.185,
+          "ms": 65.3785619218601
+        },
+        {
+          "seed": 4,
+          "elapsed_seconds": 540.6690215839999,
+          "cost": 6.02275,
+          "false_return": 0.0645,
+          "tech": 0.0005,
+          "actions": 4.214,
+          "ms": 65.31532737490096
+        }
+      ],
+      "mean_cost": 5.9649,
+      "ci95_normal_halfwidth": 0.0785975274165797
+    },
+    {
+      "kappa": 2.0,
+      "simulations": 200,
+      "exploration": 10.0,
+      "rollout": "heuristic",
+      "runs": [
+        {
+          "seed": 0,
+          "elapsed_seconds": 438.7814933339996,
+          "cost": 8.329,
+          "false_return": 0.068,
+          "tech": 0.3465,
+          "actions": 3.374,
+          "ms": 69.48694279569864
+        },
+        {
+          "seed": 1,
+          "elapsed_seconds": 437.2264406250006,
+          "cost": 8.5385,
+          "false_return": 0.0775,
+          "tech": 0.346,
+          "actions": 3.4025,
+          "ms": 68.27932322125694
+        },
+        {
+          "seed": 2,
+          "elapsed_seconds": 437.23119558300004,
+          "cost": 8.504,
+          "false_return": 0.0745,
+          "tech": 0.3495,
+          "actions": 3.4065,
+          "ms": 68.6436852687114
+        },
+        {
+          "seed": 3,
+          "elapsed_seconds": 437.01036841600035,
+          "cost": 8.3025,
+          "false_return": 0.0685,
+          "tech": 0.3435,
+          "actions": 3.3865,
+          "ms": 68.77417920610318
+        },
+        {
+          "seed": 4,
+          "elapsed_seconds": 431.9290633749997,
+          "cost": 8.4325,
+          "false_return": 0.0695,
+          "tech": 0.3625,
+          "actions": 3.3405,
+          "ms": 69.05219492876601
+        }
+      ],
+      "mean_cost": 8.421299999999999,
+      "ci95_normal_halfwidth": 0.0912329998629881
+    },
+    {
+      "kappa": 4.0,
+      "simulations": 200,
+      "exploration": 10.0,
+      "rollout": "heuristic",
+      "runs": [
+        {
+          "seed": 0,
+          "elapsed_seconds": 138.76625287499974,
+          "cost": 9.993,
+          "false_return": 0.0,
+          "tech": 0.999,
+          "actions": 1.0015,
+          "ms": 69.14902054901002
+        },
+        {
+          "seed": 1,
+          "elapsed_seconds": 138.95449704099974,
+          "cost": 10.0015,
+          "false_return": 0.0,
+          "tech": 1.0,
+          "actions": 1.0015,
+          "ms": 69.21322842548851
+        },
+        {
+          "seed": 2,
+          "elapsed_seconds": 134.19388233399968,
+          "cost": 10.0015,
+          "false_return": 0.0,
+          "tech": 1.0,
+          "actions": 1.001,
+          "ms": 66.88687634647705
+        },
+        {
+          "seed": 3,
+          "elapsed_seconds": 134.4971013329996,
+          "cost": 10.0,
+          "false_return": 0.0,
+          "tech": 1.0,
+          "actions": 1.0,
+          "ms": 67.10896520999539
+        },
+        {
+          "seed": 4,
+          "elapsed_seconds": 133.50550179199945,
+          "cost": 10.0025,
+          "false_return": 0.0005,
+          "tech": 0.999,
+          "actions": 1.001,
+          "ms": 66.5631482668259
+        }
+      ],
+      "mean_cost": 9.9997,
+      "ci95_normal_halfwidth": 0.00337495837011343
+    }
+  ]
+}
